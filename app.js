@@ -51,7 +51,7 @@ function linkOrcamento(produto) {
   var mensagem = "Olá! Tenho interesse no modelo " + produto.nome + " do catálogo E-Power.";
 
   if (WHATSAPP) {
-    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+    return "https://wa.me/5591920027266" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
   }
   return INSTAGRAM;
 }
