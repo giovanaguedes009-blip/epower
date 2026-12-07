@@ -1,0 +1,654 @@
+/* ============================================================
+   style.css - VISUAL DO SITE
+   Dica: para mudar as cores do site inteiro, edite o bloco
+   ":root" logo abaixo. Para formatar no VS Code: Shift+Alt+F
+   ============================================================ */
+
+
+/* ============================================================
+   1. CORES E FONTES (edite aqui para mudar o tema)
+   ============================================================ */
+:root {
+  /* Fundos e textos */
+  --bg: #f4f7fd;        /* fundo da página */
+  --card: #fff;         /* fundo dos cards */
+  --img: #eaf0fb;       /* fundo atrás da foto do produto */
+  --ink: #0d1530;       /* cor do texto principal */
+  --mut: #5d6882;       /* texto secundário (cinza) */
+  --line: #dbe3f3;      /* linhas e bordas suaves */
+
+  /* Azuis */
+  --navy: #10206e;      /* azul escuro */
+  --royal: #1a45c8;     /* azul royal */
+  --blue: #1b7fe0;
+  --nblue: #22a6ff;     /* azul neon */
+  --purp: #5233b5;      /* roxo (faixa do topo) */
+
+  /* Vermelhos */
+  --red: #e8201c;
+  --nred: #ff2d46;      /* vermelho neon */
+
+  /* Fontes: títulos (Rajdhani) e textos (Poppins) */
+  --fd: "Rajdhani", "Arial Narrow", system-ui, sans-serif;
+  --fb: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Ajustes para celular (não mexer) */
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* ============================================================
+   2. BASE DA PÁGINA
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--fb);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+
+  /* Duas linhas diagonais bem sutis no fundo (azul e vermelha) */
+  background-image:
+    linear-gradient(115deg, transparent 0 49.8%, rgba(34, 166, 255, .06) 50% 50.3%, transparent 50.6%),
+    linear-gradient(115deg, transparent 0 59.8%, rgba(255, 45, 70, .05) 60% 60.3%, transparent 60.6%);
+  background-size: 520px 520px;
+}
+
+/* Largura máxima do conteúdo */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+/* ============================================================
+   3. TOPO (HERO)
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 30px 20px 40px;
+  background:
+    radial-gradient(900px 300px at 15% 0%, #2f6df0 0%, transparent 70%),
+    linear-gradient(120deg, #1330a0 0%, #1a45c8 55%, #2a62e0 100%);
+}
+
+/* Conteúdo do topo (logo, título, subtítulo) */
+.hero-in {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  animation: subir .8s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero img {
+  display: block;
+  width: min(320px, 72%);
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .25));
+}
+
+.hero h1 {
+  margin: 16px 0 6px;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(30px, 6.5vw, 52px);
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.hero p {
+  margin: 0;
+  font-size: clamp(14px, 2.4vw, 17px);
+  font-weight: 400;
+  opacity: .92;
+}
+
+/* Faixas inclinadas (azul, roxo, vermelho) no canto direito */
+.bar {
+  position: absolute;
+  top: 0;
+  right: -50px;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  width: 150px;
+  opacity: .9;
+  transform: skewX(-20deg);
+}
+
+.bar i {
+  flex: 1;
+}
+
+.bar i:nth-child(1) { background: var(--nblue); }
+.bar i:nth-child(2) { background: var(--purp); }
+.bar i:nth-child(3) { background: var(--nred); }
+
+/* Riscos de luz neon que cruzam o topo */
+.streaks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.streaks i {
+  position: absolute;
+  left: -40%;
+  width: 40%;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  transform: skewX(-35deg);
+  animation: risco 5s linear infinite;
+}
+
+/* Riscos ímpares = azul neon */
+.streaks i:nth-child(odd) {
+  background: linear-gradient(90deg, transparent, var(--nblue), #bfe6ff);
+  box-shadow: 0 0 10px var(--nblue), 0 0 22px var(--nblue);
+}
+
+/* Riscos pares = vermelho neon */
+.streaks i:nth-child(even) {
+  background: linear-gradient(90deg, transparent, var(--nred), #ffc1c8);
+  box-shadow: 0 0 10px var(--nred), 0 0 22px var(--nred);
+}
+
+/* Posição, atraso e velocidade de cada risco */
+.streaks i:nth-child(1) { top: 18%; animation-delay: 0s; }
+.streaks i:nth-child(2) { top: 38%; animation-delay: 1.4s; animation-duration: 4.2s; }
+.streaks i:nth-child(3) { top: 58%; animation-delay: .7s;  animation-duration: 5.6s; }
+.streaks i:nth-child(4) { top: 76%; animation-delay: 2.4s; animation-duration: 4.6s; }
+.streaks i:nth-child(5) { top: 90%; animation-delay: 3.2s; animation-duration: 6s; }
+
+/* Linha neon animada (base do topo e início do rodapé) */
+.neon-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(90deg, var(--nblue), #fff 35%, var(--nred) 65%, var(--nblue));
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px var(--nblue), 0 0 20px var(--nred);
+  animation: fluxo 6s linear infinite;
+}
+
+
+/* ============================================================
+   4. BARRA DE FERRAMENTAS (filtros, busca e ordem)
+   ============================================================ */
+.tools {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  padding: 14px 0 12px;
+  background: rgba(244, 247, 253, .86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px -12px rgba(26, 69, 200, .45);
+
+  /* Linha azul -> vermelha embaixo da barra */
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--nblue), var(--nred)) 1;
+}
+
+/* Botões de categoria */
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14px var(--fb);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s, box-shadow .2s, background .2s, color .2s;
+}
+
+.chip:hover {
+  border-color: var(--nblue);
+  transform: translateY(-1px);
+}
+
+/* Botão da categoria selecionada */
+.chip[aria-pressed="true"] {
+  border-color: var(--nblue);
+  background: linear-gradient(120deg, var(--navy), var(--royal));
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(34, 166, 255, .25), 0 4px 14px -4px rgba(34, 166, 255, .8);
+}
+
+/* Busca e ordenação */
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+input,
+select {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 15px var(--fb);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--nblue);
+  box-shadow: 0 0 0 3px rgba(34, 166, 255, .22);
+}
+
+/* Contorno ao navegar com o teclado (acessibilidade) */
+.chip:focus-visible,
+.buy a:focus-visible,
+footer a:focus-visible {
+  outline: 2px solid var(--nred);
+  outline-offset: 3px;
+}
+
+
+/* ============================================================
+   5. CARDS DE PRODUTO
+   ============================================================ */
+
+/* Grade: cada card tem no mínimo 260px de largura */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 22px 0 40px;
+}
+
+/* Card em si */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 8px 24px -16px rgba(16, 32, 110, .35);
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, border-color .3s;
+
+  /* Animação de entrada (o atraso vem do app.js pela variável --i) */
+  animation: subir .6s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Contorno neon azul->vermelho (só aparece ao passar o mouse) */
+.card:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, var(--nblue), transparent 45%, var(--nred));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 36px -18px rgba(26, 69, 200, .55),
+    0 0 22px -6px rgba(34, 166, 255, .45),
+    0 0 22px -10px rgba(255, 45, 70, .5);
+}
+
+.card:hover:before {
+  opacity: 1;
+}
+
+/* ----- Área da foto ----- */
+.ph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  margin: 8px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: radial-gradient(circle at 50% 60%, #fff 0%, var(--img) 75%);
+}
+
+/* Linha neon na base da foto (cresce ao passar o mouse) */
+.ph:after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nblue), var(--nred));
+  box-shadow: 0 0 10px var(--nblue), 0 0 10px var(--nred);
+  opacity: .6;
+  transform: scaleX(.25);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s;
+}
+
+.card:hover .ph:after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.ph img {
+  max-width: 88%;
+  max-height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(16, 32, 110, .18));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card:hover .ph img {
+  transform: scale(1.07) translateY(-3px);
+}
+
+/* Etiquetas sobre a foto: categoria (esquerda) e voltagem (direita) */
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #fff;
+  font: 600 11px var(--fb);
+  letter-spacing: .3px;
+}
+
+.volt {
+  left: auto;
+  right: 10px;
+  padding: 2px 10px;
+  background: linear-gradient(120deg, var(--navy), var(--royal));
+  font-family: var(--fd);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ----- Parte de baixo do card ----- */
+.b {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px 16px;
+}
+
+/* Nome do modelo + linha neon embaixo */
+h2 {
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: .8px;
+  line-height: 1.1;
+}
+
+h2:after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--nblue), var(--nred));
+  box-shadow: 0 0 8px rgba(255, 45, 70, .55);
+  transition: width .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card:hover h2:after {
+  width: 64px;
+}
+
+/* Dados técnicos: potência, autonomia, velocidade */
+.sp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sp b {
+  color: var(--navy);
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.sp small {
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sp span {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .6px;
+}
+
+/* Diferenciais (Bluetooth, Alarme, ...) */
+.tg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tg em {
+  padding: 4px 10px;
+  border: 1px solid #cfdcf7;
+  border-radius: 99px;
+  background: #eaf1ff;
+  color: var(--navy);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ----- Faixa do preço + botão ----- */
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: linear-gradient(120deg, var(--navy), var(--royal));
+  color: #fff;
+}
+
+.pr {
+  font-family: var(--fd);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pr small {
+  margin-right: 4px;
+  font-family: var(--fb);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: .9;
+}
+
+/* Botão "Pedir orçamento" */
+.buy a {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--red), var(--nred));
+  box-shadow: 0 0 14px -2px rgba(255, 45, 70, .75);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+
+/* Brilho que passa pelo botão */
+.buy a:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg);
+}
+
+.buy a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px 0 rgba(255, 45, 70, .95);
+}
+
+.buy a:hover:after {
+  animation: brilho .7s ease;
+}
+
+/* Mensagem quando a busca não acha nada */
+.none {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  color: var(--mut);
+  text-align: center;
+}
+
+
+/* ============================================================
+   6. RODAPÉ
+   ============================================================ */
+footer {
+  position: relative;
+  padding: 32px 16px 30px;
+  background: linear-gradient(120deg, #1330a0, #1a45c8);
+  color: #fff;
+  text-align: center;
+}
+
+footer .neon-line {
+  top: 0;
+  bottom: auto;
+}
+
+footer p {
+  margin: 6px 0;
+}
+
+footer a {
+  border-bottom: 2px solid var(--nred);
+  color: #fff;
+  font-family: var(--fd);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   7. ANIMAÇÕES
+   ============================================================ */
+
+/* Entrada: sobe e aparece */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Riscos de luz cruzando o topo */
+@keyframes risco {
+  0%   { left: -40%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 110%; opacity: 0; }
+}
+
+/* Linha neon "correndo" */
+@keyframes fluxo {
+  to { background-position: 200% 0; }
+}
+
+/* Brilho passando no botão */
+@keyframes brilho {
+  to { left: 130%; }
+}
+
+
+/* ============================================================
+   8. CELULAR E ACESSIBILIDADE
+   ============================================================ */
+
+/* Telas pequenas */
+@media (max-width: 520px) {
+  .bar { width: 90px; right: -30px; }
+  .ph  { height: 180px; }
+}
+
+/* Quem pediu "reduzir movimento" no aparelho não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .streaks { display: none; }
+  html { scroll-behavior: auto; }
+}
