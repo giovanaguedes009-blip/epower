@@ -2,7 +2,7 @@
 var CONFIG = {
   // WhatsApp com código do país e DDD, só números. Ex.: "5591999999999"
   // Se ficar vazio (""), o botão "Pedir orçamento" abre o Instagram.
-  whatsapp: "5591920027266",
+  whatsapp: "559181291996",
   instagram: "https://instagram.com/e_power_oficial",
   instagramNome: "@e_power_oficial"
 };
