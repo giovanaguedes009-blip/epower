@@ -11,7 +11,7 @@
 var PRODUTOS = [
   {"nome": "YOO", "categoria": "BICICLETA", "foto": "yoo.webp", "volts": null, "potencia": 350, "autonomia": 40, "velocidade": 32, "preco": null, "diferenciais": ["Cores: vermelha, cinza, verde, amarela, preta"]},
   {"nome": "S40", "categoria": "BICICLETA", "foto": "street-go.webp", "volts": null, "potencia": 750, "autonomia": 70, "velocidade": 32, "preco": null, "diferenciais": []},
-  {"nome": "Yoo Fleek", "categoria": "BICICLETA", "foto": "bike-mtb.webp", "volts": null, "potencia": 350, "autonomia": 35, "velocidade": 32, "preco": null, "diferenciais": []},
+  {"nome": "Yoo Fleek", "categoria": "BICICLETA", "foto": "yoo fleek.png", "volts": null, "potencia": 350, "autonomia": 35, "velocidade": 32, "preco": null, "diferenciais": []},
   {"nome": "S17", "categoria": "BICICLETA", "foto": "s17.webp", "volts": 60, "potencia": 750, "autonomia": 70, "velocidade": 32, "preco": null, "diferenciais": ["Resistência à chuva"]},
   {"nome": "CROSS GT", "categoria": "BICICLETA", "foto": "cross-gt.webp", "volts": 48, "potencia": 1000, "autonomia": 70, "velocidade": 32, "preco": null, "diferenciais": ["Banco de moto", "Resistência à chuva e lama"]},
   {"nome": "Y200", "categoria": "SCOOTER", "foto": "y200.webp", "volts": 48, "potencia": 350, "autonomia": 40, "velocidade": 32, "preco": null, "diferenciais": ["Capa de proteção p/ chuva", "Resistência à chuva"]},
